@@ -34,16 +34,16 @@ const SendOtp = ({ setPhone, phone, setStep }) => {
   };
 
   return (
-    <div className="bg-white shadow-lg rounded-lg p-6 space-y-6 w-full max-w-md mx-auto">
+    <div className=" rounded-lg py-6 space-y-6 w-full max-w-md mx-auto">
       <div>
-        <label className="block mb-2 text-gray-700 font-medium">شماره تلفن</label>
+        <label className="block mb-2  font-medium">شماره تلفن</label>
         <input
           type="text"
           name="phone"
           placeholder="شماره تلفن..."
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+          className="size-full px-10   py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
       </div>
 

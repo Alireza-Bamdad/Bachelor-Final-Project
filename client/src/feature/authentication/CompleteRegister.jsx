@@ -3,8 +3,10 @@ import { registerOtpComplete } from "../../services/auth";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
 
-const CompleteRegister = ({ signupToken }) => {
+
+const CompleteRegister = ({ signupToken , handleBack }) => {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -53,9 +55,11 @@ const CompleteRegister = ({ signupToken }) => {
   };
 
   return (
-    <form className="bg-white shadow-lg rounded-lg p-6 max-w-md mx-auto space-y-5" onSubmit={handleSubmit}>
-      <h4 className="text-center text-gray-700 font-semibold text-lg">تکمیل اطلاعات</h4>
-
+    <form className=" rounded-lg p-6 size-full   space-y-5" onSubmit={handleSubmit}>
+      <h4 className="text-center font-semibold text-lg">تکمیل اطلاعات</h4>
+      <button onClick={handleBack} className="absolute left-15 top-48 ">
+          <FaArrowLeft className=" text-blue-600 hover:text-blue-800 transition" /> 
+      </button>
       <input
         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         type="text"
@@ -85,7 +89,7 @@ const CompleteRegister = ({ signupToken }) => {
           autoComplete="new-password"
         />
         <span
-          className="absolute inset-y-0 right-3 flex items-center text-gray-500 cursor-pointer"
+          className="absolute inset-y-0 left-2 flex items-center text-gray-500 cursor-pointer"
           onClick={() => setShowPass((s) => !s)}
         >
           {showPass ? <FaEyeSlash /> : <FaEye />}

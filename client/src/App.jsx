@@ -14,6 +14,11 @@ import AdminDashboard from './Pages/AdminDashbord';
 import ProtectedRoute from './components/ProtectedRoute';
 import ProductPage from './Pages/ProductPage';
 import CartPage from './Pages/CartPage';
+import UserInfo from './feature/user/UserInfo';
+import UserOrders from './feature/user/UserOrders';
+import UserAddress from './feature/user/UserAddress';
+import ProductDetail from './Pages/ProductDetail';
+
 
   
 function App() {
@@ -29,11 +34,35 @@ function App() {
             <Route path='/products'element={<ProductPage/>}/>
             <Route path='/recovery-password' element={<RecoveryPassword /> } /> 
             <Route path='/cart' element={ <CartPage/> } />
+            <Route path="/product/:slug" element={<ProductDetail />} />
             <Route path='/profile' element={ 
                 <ProtectedRoute>
                     <UserDashbord/> 
               </ProtectedRoute> }
             />
+          <Route path='/profile/info' element={
+          <ProtectedRoute>
+            <UserInfo/>
+          </ProtectedRoute>}
+          />
+
+          <Route path='/profile/address' element={
+            <ProtectedRoute>
+              <UserAddress/>
+            </ProtectedRoute>
+          }/>
+
+          <Route path='/profile/orders' element={
+            <ProtectedRoute>
+              <UserOrders/>
+            </ProtectedRoute>
+          }/>
+
+          <Route path='/admin' element={
+            <ProtectedRoute role="admin">
+              <AdminDashboard/>
+            </ProtectedRoute>
+          }/>          
             <Route path='/admin'element={
               <ProtectedRoute role="admin">
                 <AdminDashboard/>

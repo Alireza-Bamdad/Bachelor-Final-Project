@@ -16,7 +16,7 @@ const ForgetPassword = ({ phone, setPhone, setStep }) => {
       setLoading(true);
       const data = await forgotPassword(phone);
       toast.success(data?.data?.message);
-      setStep(2); // مرحله بعد: تایید OTP
+      setStep(2); 
     } catch (error) {
       toast.error(error?.response?.data?.message || "خطا در ارسال OTP");
     } finally {

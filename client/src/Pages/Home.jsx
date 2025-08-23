@@ -1,5 +1,5 @@
 
-import Product from "../components/product";
+import Product from "../components/ProductCard";
 import { Link } from 'react-router-dom';  
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -8,34 +8,27 @@ const Home = () => {
 
 
 
-  return( 
+  return(
     <>
-    <div className="container">
-      <div className="hero">
-        <img src="/images/hero.png" alt="" />
-      </div>
+  
+    <div className="max-w-4xl mx-auto p-4 space-y-6">
       <div>
-        <h3>دسته بندی محصولات</h3>
+        <img className="rounded-xl " src="/images/baner2.png" alt="" />
       </div>
-      <div>
-        <div className="products-header">
-          <h3>لیست محصولات</h3>
-          <Link to="/">مشاهده همه</Link>
-        </div>
-        <div className="products">
-          <Product />
-          <Product />
-          <Product />
-        </div>
-      </div>
-      <div>
-        <h3>مقالات</h3>
-      </div>
-    </div>
-    <Footer/>
-    </>
-  );
-};
+        <div className="">
+          <h4>محصولات</h4>
+        </div> 
+          <div className="">
+          <h4>مقالات</h4>
+        </div> 
+          <div className="">
+          <h4>محصولات</h4>
+        </div> 
 
+    </div>
+    </> 
+  
+  );
+}
 export default Home;
 

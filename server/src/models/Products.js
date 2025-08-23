@@ -1,8 +1,6 @@
-//src/models/Product
-
 import { DataTypes } from 'sequelize';
 import sequelize from '../config/database.js';
-import Category from './Category.js'; 
+import Category from './Category.js';
 
 const Product = sequelize.define('Product', {
   name: {
@@ -29,19 +27,43 @@ const Product = sequelize.define('Product', {
     },
     allowNull: false,
   },
-    image_url: {
-    type: DataTypes.STRING,  
+  image_url: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+
+  part_number: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    unique: true,           
+    validate: {
+      len: [1, 120],
+    },
+  },
+  brand: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  compatible_vehicles: {
+    type: DataTypes.TEXT,   
+    allowNull: true,
+  },
+
+  tags: {
+    type: DataTypes.TEXT,   
     allowNull: true,
   },
 }, {
   underscored: true,
   timestamps: true,
+  indexes: [
+    { fields: ['category_id'] },
+    { fields: ['brand'] },
+    { unique: true, fields: ['part_number'] },
+  ],
 });
-
 
 Product.belongsTo(Category, { foreignKey: 'category_id' });
 Category.hasMany(Product, { foreignKey: 'category_id' });
 
 export default Product;
-
-

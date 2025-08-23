@@ -12,9 +12,10 @@ import userAddressRoutes from './routes/User/addressRoutes.js';
 import publicProductsRoutes from './routes/productRoutes.js';
 import articleRoutes from './routes/admin/articleRoutes.js'
 import userRoutes from './routes/User/userRoutes.js'
-import { fileURLToPath } from "url";
 import cartRoutes from './routes/cartRoutes.js'
 import checkoutRoutes from "./routes/cheackOut.js";
+import { fileURLToPath } from "url";
+import { UPLOAD_DIR } from './bootstrap/uploads.js'; 
 
 
 dotenv.config();
@@ -32,7 +33,7 @@ app.use(cors({
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+app.use("/uploads", express.static(UPLOAD_DIR));
 
 
 app.use(cookieParser(process.env.COOKIE_SECRET));

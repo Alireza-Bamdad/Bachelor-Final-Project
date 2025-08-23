@@ -4,7 +4,7 @@ import express from 'express';
 import {checkRole}  from '../../middleware/checkRole.js';  
 import { createProduct, updateProduct, deleteProduct, getAllProducts , getProductById } from '../../controllers/admin/productController.js';  
 import  {authenticate} from '../../middleware/authenticate.js';
-import { upload } from '../../middleware/upload.js';
+import { upload } from '../../bootstrap/uploads.js';
 
 const router = express.Router();
 

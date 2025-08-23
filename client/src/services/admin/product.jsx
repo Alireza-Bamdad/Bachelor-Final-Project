@@ -1,3 +1,4 @@
+// src/services/admin/product.jsx
 import { http } from "../http.js";
 
 export const getAllProducts = async () => {
@@ -5,17 +6,13 @@ export const getAllProducts = async () => {
   return data;
 };
 
-export const createProduct = async (product) => {
-  const { data } = await http.post("/admin/products/create-product", product, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+export const createProduct = async (formData /* FormData */) => {
+  const { data } = await http.post("/admin/products/create-product", formData);
   return data;
 };
 
-export const updateProduct = async (id, product) => {
-  const { data } = await http.put(`/admin/products/update-product/${id}`, product, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+export const updateProduct = async (id, formData /* FormData */) => {
+  const { data } = await http.put(`/admin/products/update-product/${id}`, formData);
   return data;
 };
 
@@ -25,11 +22,6 @@ export const deleteProduct = async (id) => {
 };
 
 export const getProductById = async (id) => {
-  try {
-    const response = await axios.get(`admin/products/product/${id}`);
-    return response.data.product;  
-  } catch (error) {
-    console.error('Error fetching product:', error);
-    throw error;
-  }
+  const { data } = await http.get(`/admin/products/product/${id}`);
+  return data.product;
 };
