@@ -6,7 +6,7 @@ import { FaArrowLeft } from "react-icons/fa";
 
 const CheackOtp = ({ otp, setOtp, phone, setStep, setSignupToken , handleBack }) => {
   const [loading, setLoading] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(5); 
+  const [timeLeft, setTimeLeft] = useState(120); 
 
   useEffect(() => {
     if (timeLeft <= 0) return;

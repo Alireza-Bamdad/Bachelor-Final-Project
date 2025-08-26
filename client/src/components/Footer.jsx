@@ -1,8 +1,7 @@
 const Footer = () => {
   return (
-    <footer className="bg-gray-500 text-white py-10">
+    <footer className="border-t border-gray-100  py-10">
       <div className="container mx-auto px-4">
-        {/* بخش header */}
         <div className="flex flex-col md:flex-row items-center md:justify-between mb-8">
           <div className="flex space-x-4 mb-4 md:mb-0">
             <a href="#">
@@ -18,7 +17,6 @@ const Footer = () => {
           <h5 className="text-lg font-semibold">با ما در ارتباط باشید</h5>
         </div>
 
-        {/* بخش اطلاعات تماس */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <h5 className="text-md font-semibold mb-2">تماس با ما :</h5>

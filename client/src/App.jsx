@@ -18,7 +18,7 @@ import UserInfo from './feature/user/UserInfo';
 import UserOrders from './feature/user/UserOrders';
 import UserAddress from './feature/user/UserAddress';
 import ProductDetail from './Pages/ProductDetail';
-
+import NotFoundPage from './Pages/NotFoundPage'
 
   
 function App() {
@@ -35,6 +35,7 @@ function App() {
             <Route path='/recovery-password' element={<RecoveryPassword /> } /> 
             <Route path='/cart' element={ <CartPage/> } />
             <Route path="/product/:slug" element={<ProductDetail />} />
+            <Route path="*" element={<NotFoundPage/>}/>
             <Route path='/profile' element={ 
                 <ProtectedRoute>
                     <UserDashbord/> 

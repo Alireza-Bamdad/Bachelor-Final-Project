@@ -1,6 +1,7 @@
 // AuthContext.jsx
 import { createContext, useContext, useEffect, useState } from "react";
 import { getProfile } from "../services/user"; 
+import toast from "react-hot-toast";
 
 const AuthContext = createContext();
 

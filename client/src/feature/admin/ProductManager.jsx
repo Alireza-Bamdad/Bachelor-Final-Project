@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import {
@@ -25,13 +25,21 @@ export default function ProductManager() {
   }, []);
 
   const fetchProducts = async () => {
-    const res = await getAllProducts();
-    setProducts(res);
+    try {
+      const res = await getAllProducts();
+      setProducts(res);
+    } catch (err) {
+      console.error("خطا در دریافت محصولات:", err);
+    }
   };
 
   const fetchCategories = async () => {
-    const res = await getAllCategories();
-    setCategories(res);
+    try {
+      const res = await getAllCategories();
+      setCategories(res);
+    } catch (err) {
+      console.error("خطا در دریافت دسته‌بندی‌ها:", err);
+    }
   };
 
   const validationSchema = Yup.object().shape({
@@ -49,48 +57,42 @@ export default function ProductManager() {
     compatible_vehicles: Yup.string().nullable(),
   });
 
-
-const handleSubmit = async (values, { resetForm }) => {
-  if (!imageFile && !editingId) {
-    alert("عکس محصول الزامی است");
-    return;
-  }
-
-  const formData = new FormData();
-  formData.append("name", values.name);
-  formData.append("description", values.description);
-  formData.append("price", values.price);
-  formData.append("stock", values.stock);
-  formData.append("category_id", values.category_id);
-  formData.append("part_number", values.part_number);
-  formData.append("brand", values.brand);
-  formData.append("tags", values.tags);
-  formData.append("compatible_vehicles", values.compatible_vehicles);
-  if (imageFile) formData.append("image", imageFile);
-
-  if (imageFile) {
-    formData.append("image", imageFile);
-  }
-
-  try {
-    if (editingId) {
-      await updateProduct(editingId, formData);
-    } else {
-      await createProduct(formData);
+  const handleSubmit = async (values, { resetForm }) => {
+    if (!imageFile && !editingId) {
+      alert("عکس محصول الزامی است");
+      return;
     }
-    resetForm();
-    setImagePreview(null);
-    setImageFile(null);
-    setEditingId(null);
-    setEditingProduct(null);
-    fetchProducts();
 
-  } catch (error) {
-    console.error(error);
-    alert(error?.response?.data?.message || "خطا در ذخیره‌سازی محصول");
-  }
-};
+    const formData = new FormData();
+    formData.append("name", values.name);
+    formData.append("description", values.description);
+    formData.append("price", values.price);
+    formData.append("stock", values.stock);
+    formData.append("category_id", values.category_id);
+    formData.append("part_number", values.part_number);
+    formData.append("brand", values.brand);
+    formData.append("tags", values.tags);
+    formData.append("compatible_vehicles", values.compatible_vehicles);
+    if (imageFile) formData.append("image", imageFile);
 
+    try {
+      if (editingId) {
+        await updateProduct(editingId, formData);
+      } else {
+        await createProduct(formData);
+      }
+
+      resetForm();
+      setImagePreview(null);
+      setImageFile(null);
+      setEditingId(null);
+      setEditingProduct(null);
+      fetchProducts();
+    } catch (error) {
+      console.error(error);
+      alert(error?.response?.data?.message || "خطا در ذخیره‌سازی محصول");
+    }
+  };
 
   const handleEdit = (product) => {
     setEditingId(product.id);
@@ -100,8 +102,12 @@ const handleSubmit = async (values, { resetForm }) => {
   };
 
   const handleDelete = async (id) => {
-    await deleteProduct(id);
-    fetchProducts();
+    try {
+      await deleteProduct(id);
+      fetchProducts();
+    } catch (err) {
+      console.error("خطا در حذف محصول:", err);
+    }
   };
 
   const handleImageChange = (e) => {
@@ -111,11 +117,12 @@ const handleSubmit = async (values, { resetForm }) => {
       setImagePreview(URL.createObjectURL(file));
     }
   };
-
+  
   return (
     <div className="max-w-5xl mx-auto p-4">
       <h2 className="text-2xl font-bold mb-4">مدیریت محصولات</h2>
 
+      {/* فرم افزودن/ویرایش محصول */}
       <Formik
         enableReinitialize
         initialValues={{
@@ -124,7 +131,7 @@ const handleSubmit = async (values, { resetForm }) => {
           price: editingProduct?.price || "",
           stock: editingProduct?.stock || "",
           category_id: editingProduct?.category_id || "",
-          part_number:editingProduct?.part_number || "",
+          part_number: editingProduct?.part_number || "",
           brand: editingProduct?.brand || "",
           tags: editingProduct?.tags || "",
           compatible_vehicles: editingProduct?.compatible_vehicles || "",
@@ -132,22 +139,26 @@ const handleSubmit = async (values, { resetForm }) => {
         validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
-        {({ values, handleChange , setFieldValue }) => (
-          <Form className=" p-4 rounded shadow flex flex-col gap-3 mb-6">
+        {({ values, handleChange, setFieldValue }) => (
+          <Form className="p-4 rounded shadow flex flex-col gap-3 mb-6">
             <Field
               name="name"
               placeholder="نام محصول"
               className="border rounded p-2"
             />
-            <ErrorMessage name="name" component="div" className="text-red-500" />
-              <QuillFormik
-                name="description"
-                value={values.description}
-                setFieldValue={setFieldValue}
-                placeholder="توضیحات محصول را وارد کنید..."
-              />
+            <ErrorMessage
+              name="name"
+              component="div"
+              className="text-red-500"
+            />
 
-         
+            <QuillFormik
+              name="description"
+              value={values.description}
+              setFieldValue={setFieldValue}
+              placeholder="توضیحات محصول را وارد کنید..."
+            />
+
             <div className="flex flex-col md:flex-row gap-2">
               <Field
                 name="price"
@@ -164,21 +175,38 @@ const handleSubmit = async (values, { resetForm }) => {
                 value={values.stock}
               />
             </div>
-            <ErrorMessage name="price" component="div" className="text-red-500" />
-            <ErrorMessage name="stock" component="div" className="text-red-500" />
+            <ErrorMessage
+              name="price"
+              component="div"
+              className="text-red-500"
+            />
+            <ErrorMessage
+              name="stock"
+              component="div"
+              className="text-red-500"
+            />
 
             {/* دسته‌بندی */}
-            <Field as="select" name="category_id" className="border rounded p-2">
+            <Field
+              as="select"
+              name="category_id"
+              className="border rounded p-2"
+            >
               <option value="">انتخاب دسته‌بندی</option>
               {categories.map((cat) => (
+                
                 <option key={cat.id} value={cat.id}>
                   {cat.name}
                 </option>
+
               ))}
             </Field>
-            <ErrorMessage name="category_id" component="div" className="text-red-500" />
+            <ErrorMessage
+              name="category_id"
+              component="div"
+              className="text-red-500"
+            />
 
-       
             <div className="flex flex-col md:flex-row gap-2">
               <Field
                 name="part_number"
@@ -191,21 +219,33 @@ const handleSubmit = async (values, { resetForm }) => {
                 className="border rounded p-2 flex-1"
               />
             </div>
-            <ErrorMessage name="part_number" component="div" className="text-red-500" />
-            <ErrorMessage name="brand" component="div" className="text-red-500" />
+            <ErrorMessage
+              name="part_number"
+              component="div"
+              className="text-red-500"
+            />
+            <ErrorMessage
+              name="brand"
+              component="div"
+              className="text-red-500"
+            />
 
             <Field
               name="tags"
-              placeholder="تگ ها"
+              placeholder="تگ‌ها"
               className="border rounded p-2"
             />
-            <ErrorMessage name="tags" component="div" className="text-red-500" />
+            <ErrorMessage
+              name="tags"
+              component="div"
+              className="text-red-500"
+            />
 
             <div>
               <Field
                 as="input"
                 name="compatible_vehicles"
-                placeholder={`سازگاری با په ماشین هایی؟ `}
+                placeholder="سازگاری با چه ماشین‌هایی؟"
                 className="border w-full rounded p-2 font-mono"
               />
               <ErrorMessage
@@ -213,13 +253,12 @@ const handleSubmit = async (values, { resetForm }) => {
                 component="div"
                 className="text-red-500"
               />
-
             </div>
 
             <input
               type="file"
               onChange={handleImageChange}
-              className="border  w-20 rounded-xl p-2"
+              className="border w-40 rounded-xl p-2"
               accept="image/*"
             />
             {imagePreview && (
@@ -258,11 +297,13 @@ const handleSubmit = async (values, { resetForm }) => {
       {/* لیست محصولات */}
       <ul className="flex flex-col gap-3">
         {products.map((p) => {
-          const tagsLine = Array.isArray(p.tags) ? p.tags.join(", ") : (p.tags || "");
+          const tagsLine = Array.isArray(p.tags)
+            ? p.tags.join(", ")
+            : p.tags || "";
           return (
             <li
               key={p.id}
-              className="flex flex-col md:flex-row items-center  p-3 rounded shadow gap-3"
+              className="flex flex-col md:flex-row items-center p-3 rounded shadow gap-3"
             >
               <img
                 src={p.image_url}
@@ -280,10 +321,8 @@ const handleSubmit = async (values, { resetForm }) => {
                 </div>
                 <p className="text-sm text-gray-700">{p.description}</p>
                 <p className="mt-1">
-                  {toPersianNumber(formatNumber(p.price))} تومان
-                  {" "}(
-                  موجودی: {toPersianNumber(formatNumber(p.stock))}
-                  )
+                  {toPersianNumber(formatNumber(p.price))} تومان{" "}
+                  (موجودی: {toPersianNumber(formatNumber(p.stock))})
                 </p>
                 {tagsLine && (
                   <p className="text-xs text-gray-500 mt-1">تگ‌ها: {tagsLine}</p>
@@ -293,8 +332,8 @@ const handleSubmit = async (values, { resetForm }) => {
                     <summary className="cursor-pointer text-xs text-gray-600">
                       خودروهای سازگار
                     </summary>
-                    <pre className="bg-gray-500 p-2 rounded text-xs overflow-auto">
-{JSON.stringify(p.compatible_vehicles, null, 2)}
+                    <pre className="bg-gray-100 p-2 rounded text-xs overflow-auto">
+                      {p.compatible_vehicles}
                     </pre>
                   </details>
                 )}

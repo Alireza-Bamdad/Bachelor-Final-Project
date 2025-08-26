@@ -41,7 +41,7 @@ const CompleteRegister = ({ signupToken , handleBack }) => {
       toast.success(data?.message);
       if (data?.token) localStorage.setItem("auth_token", data.token);
 
-      navigate('/');
+      navigate('/login');
       setForm({ password: "", first_name: "", last_name: "" });
     } catch (e) {
       const msg =

@@ -13,6 +13,8 @@ import publicProductsRoutes from './routes/productRoutes.js';
 import articleRoutes from './routes/admin/articleRoutes.js'
 import userRoutes from './routes/User/userRoutes.js'
 import cartRoutes from './routes/cartRoutes.js'
+import ordersRouter from "./routes/orderRoutes.js";
+
 import checkoutRoutes from "./routes/cheackOut.js";
 import { fileURLToPath } from "url";
 import { UPLOAD_DIR } from './bootstrap/uploads.js'; 
@@ -48,6 +50,7 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/user/addresses', userAddressRoutes);
 app.use('/api/user' , userRoutes)
 app.use('/api/auth', authRoutes);
+app.use("/api/orders", ordersRouter);
 
 app.use("/api/checkout", checkoutRoutes);
 

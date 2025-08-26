@@ -5,7 +5,7 @@ import SendOtp from "../feature/authentication/SendOtp.jsx";
 import { Link } from "react-router-dom";
 
 export default function RegisterPage() {
-  const [step, setStep] = useState(3);
+  const [step, setStep] = useState(1);
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
   const [signupToken, setSignupToken] = useState("");
